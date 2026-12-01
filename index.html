@@ -68,9 +68,21 @@ const TONES=[
 "radial-gradient(circle at 25% 75%,rgba(234,244,229,.35),transparent 42%),linear-gradient(160deg,#286B16,#12330A)",
 "radial-gradient(circle at 80% 80%,rgba(245,217,91,.4),transparent 40%),linear-gradient(120deg,#5FA84A,#286B16)",
 "radial-gradient(circle at 30% 20%,rgba(255,255,255,.5),transparent 45%),linear-gradient(140deg,#B9DAA9,#6FB05A)"];
+const PHOTOS={
+  heroHotStone:"https://images.unsplash.com/photo-1600334129128-685c5582fd35?auto=format&fit=crop&w=2200&q=85",
+  heroMassage:"https://images.unsplash.com/photo-1519823551278-64ac92734fb1?auto=format&fit=crop&w=2200&q=85",
+  oilMassage:"https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=1400&q=85",
+  spaStillLife:"https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=1400&q=85",
+  facialTreatment:"https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=1400&q=85",
+  aromaOil:"https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=1800&q=85",
+  pressureMassage:"https://images.unsplash.com/photo-1591343395082-e120087004b4?auto=format&fit=crop&w=1400&q=85",
+  therapistMassage:"https://images.pexels.com/photos/3997993/pexels-photo-3997993.jpeg?auto=compress&cs=tinysrgb&w=1200",
+  spaRest:"https://images.pexels.com/photos/3757942/pexels-photo-3757942.jpeg?auto=compress&cs=tinysrgb&w=1200",
+  spaProducts:"https://images.pexels.com/photos/3865676/pexels-photo-3865676.jpeg?auto=compress&cs=tinysrgb&w=1200"
+};
 const HERO_SLIDES=[
-  {image:"https://images.unsplash.com/photo-1600334129128-685c5582fd35?auto=format&fit=crop&w=2200&q=85",alt:"Perawatan hot stone di punggung",kicker:"PULIHKAN RITME ANDA",title:"Rasakan Lebih Baik. Bergerak Bebas. Hidup Tanpa Pegal.",description:"Pijat dan refleksi terbaik di Jakarta dengan therapist ahli untuk membantu tubuh kembali bugar.",card:"Pengalaman relaksasi premium untuk kebutuhan tubuh dan ketenangan Anda."},
-  {image:"https://images.unsplash.com/photo-1519823551278-64ac92734fb1?auto=format&fit=crop&w=2200&q=85",alt:"Therapist memberikan pijat punggung",kicker:"RUANG UNTUK BERISTIRAHAT",title:"Pulihkan Tubuh. Tenangkan Pikiran. Kembali Bugar.",description:"Luangkan waktu untuk diri sendiri dengan perawatan yang dirancang mengikuti kebutuhan tubuh Anda.",card:"Nikmati suasana tenang dan sentuhan ahli di setiap sesi."}
+  {image:PHOTOS.heroHotStone,alt:"Perawatan hot stone di punggung",kicker:"PULIHKAN RITME ANDA",title:"Rasakan Lebih Baik. Bergerak Bebas. Hidup Tanpa Pegal.",description:"Pijat dan refleksi terbaik di Jakarta dengan therapist ahli untuk membantu tubuh kembali bugar.",card:"Pengalaman relaksasi premium untuk kebutuhan tubuh dan ketenangan Anda."},
+  {image:PHOTOS.heroMassage,alt:"Therapist memberikan pijat punggung",kicker:"RUANG UNTUK BERISTIRAHAT",title:"Pulihkan Tubuh. Tenangkan Pikiran. Kembali Bugar.",description:"Luangkan waktu untuk diri sendiri dengan perawatan yang dirancang mengikuti kebutuhan tubuh Anda.",card:"Nikmati suasana tenang dan sentuhan ahli di setiap sesi."}
 ];
 
 const Arrow=()=>(<svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M3 11L11 3M5 3h6v6"/></svg>);
@@ -156,9 +168,9 @@ function Services(){
       <div className="md:justify-self-end md:max-w-sm"><p className="text-[13px] leading-relaxed opacity-80">Entah Anda ingin mengatasi pegal, salah urat, atau sekadar memulihkan tenaga, layanan kami disesuaikan dengan kebutuhan tubuh Anda.</p><Pill href="#paket" v="line" className="mt-4">Lihat Paket</Pill></div>
     </div>
     <div ref={ref} onScroll={onScroll} className="no-sb mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto md:mt-10">
-      {SERVICES.map(([n,d],i)=>{const photo=i%3===1;return(
+      {SERVICES.map(([n,d],i)=>{const photo=i%3===1;const image=i===1?PHOTOS.oilMassage:PHOTOS.spaStillLife;return(
       <article key={n} data-r className={"glass-card group relative h-[320px] w-[84%] shrink-0 snap-center p-5 transition duration-500 hover:-translate-y-1 sm:w-[48%] md:w-[calc(33.333%-11px)] "+(photo?"text-white":"bg-white/70")}>
-        {photo&&<><img src={HERO_SLIDES[i===1?1:0].image} alt="" aria-hidden="true" loading="lazy" className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105"/><div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-black/20"></div></>}
+        {photo&&<><img src={image} alt="" aria-hidden="true" loading="lazy" className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105"/><div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-black/20"></div></>}
         {!photo&&<Ph tone={3} className="!absolute -bottom-10 -right-10 h-44 w-44 rounded-full opacity-40"/>}
         <div className="relative flex h-full flex-col">
           <span className={"grid h-9 w-9 place-items-center rounded-full backdrop-blur-md "+(photo?"bg-white text-green":"border border-white/80 bg-white/75 text-green")}><Leaf s={16}/></span>
@@ -189,7 +201,7 @@ function Features(){
       <Tag>Keunggulan Kami</Tag><H2 className="mt-4" a="Perawatan Ahli yang Lebih dari" b="Sekadar Relaksasi"/>
       <p className="mt-4 max-w-sm text-[13px] leading-relaxed opacity-75">Kami membantu meredakan pegal dan memulihkan kebugaran melalui perawatan yang terasa nyaman, ditangani therapist berpengalaman.</p>
       <Pill href="#layanan" v="line" className="mt-5">Semua Layanan</Pill>
-      <img src={HERO_SLIDES[0].image} alt="Therapist memberikan perawatan hot stone" loading="lazy" className="mt-8 h-52 w-full rounded-2xl object-cover shadow-lg shadow-green/10 md:h-60"/>
+      <img src={PHOTOS.facialTreatment} alt="Perawatan facial di spa" loading="lazy" className="mt-8 h-52 w-full rounded-2xl object-cover shadow-lg shadow-green/10 md:h-60"/>
     </div>
     <div data-r>
       <ul className="space-y-2.5">{rows.map(([t,d],i)=>(
@@ -199,15 +211,15 @@ function Features(){
           <p className="col-start-2 text-[11px] leading-relaxed text-ink/65 md:col-start-auto">{d}</p>
           <a href={WA} aria-label={"Tanya tentang "+t} className="col-start-3 row-span-2 grid h-8 w-8 place-items-center rounded-full bg-green text-white transition hover:bg-forest md:col-start-4 md:row-span-1"><Arrow/></a>
         </li>))}</ul>
-      <img src={HERO_SLIDES[1].image} alt="Suasana perawatan pijat relaksasi" loading="lazy" className="mt-4 h-40 w-full rounded-2xl object-cover shadow-lg shadow-green/10 md:h-48"/>
+      <img src={PHOTOS.pressureMassage} alt="Therapist memberi tekanan pijat pada punggung" loading="lazy" className="mt-4 h-40 w-full rounded-2xl object-cover shadow-lg shadow-green/10 md:h-48"/>
     </div>
   </div></section>);
 }
 
 function Team(){
   const t=[
-    {name:"Therapist Tradisional",description:"Pijat tradisional untuk membantu meredakan pegal dan mengembalikan kebugaran.",experience:"Pijat tradisional",services:["Traditional","Dry Massage","Javanese"],image:HERO_SLIDES[0].image,alt:"Sesi perawatan pijat tradisional"},
-    {name:"Therapist Refleksi",description:"Spesialis refleksi dan relaksasi",experience:"Refleksi & relaksasi",services:["Reflexiology","Shiatsu","Aroma Therapy"],image:HERO_SLIDES[1].image,alt:"Therapist memberikan perawatan refleksi dan relaksasi"}
+    {name:"Therapist Tradisional",description:"Pijat tradisional untuk membantu meredakan pegal dan mengembalikan kebugaran.",experience:"Pijat tradisional",services:["Traditional","Dry Massage","Javanese"],image:PHOTOS.therapistMassage,alt:"Therapist memberikan pijat wajah dan kepala"},
+    {name:"Therapist Refleksi",description:"Spesialis refleksi dan relaksasi",experience:"Refleksi & relaksasi",services:["Reflexiology","Shiatsu","Aroma Therapy"],image:PHOTOS.spaRest,alt:"Suasana relaksasi di ruang perawatan spa"}
   ];
   return(<section className="bg-deep py-14 md:py-20"><div className="mx-auto max-w-7xl px-5 md:px-12">
     <div className="text-center" data-r><Tag>Therapist</Tag><H2 className="mt-4" a="Kenali" b="Therapist Kami"/><p className="mx-auto mt-3 max-w-md text-[13px] opacity-75">Pilih therapist dan layanan yang sesuai untuk menemani waktu pemulihan Anda.</p></div>
@@ -251,7 +263,7 @@ function Reviews(){
   const R=[["Tomy B","Jakarta Pusat"],["Yusuf M","Cibubur"],["Endah W","Grogol"],["David E","Cengkareng"],["Dessy R","Menteng"],["Antonio","Jakarta Pusat"]];
   const Q=([n,c],i,copy)=>(<figure key={copy+"-review-"+i} className="glass-card review-quote flex h-44 w-[78vw] shrink-0 snap-center flex-col justify-between p-5 sm:w-72"><div><span className="review-mark font-serif text-4xl leading-none">“</span><blockquote className="text-[13px] leading-relaxed">Trusted, good service. Friendly and professional.</blockquote></div>
     <figcaption className="flex items-center gap-2.5"><span className="grid h-8 w-8 place-items-center rounded-full bg-sun text-xs font-bold text-ink">{n[0]}</span><span className="text-[12px]"><b className="block">{n}</b><span className="review-location">{c}</span></span></figcaption></figure>);
-  const P=(i,copy)=>(<figure key={copy+"-photo-"+i} className="glass-card review-photo group relative h-44 w-[60vw] shrink-0 snap-center sm:w-64"><img src={HERO_SLIDES[i%2].image} alt={HERO_SLIDES[i%2].alt} loading="lazy" className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105"/><div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-black/5"/><span className="absolute bottom-3 left-3 rounded-full border border-white/30 bg-black/25 px-3 py-1 text-[10px] font-medium text-white backdrop-blur-lg">Lunatic Massage</span></figure>);
+  const P=(i,copy)=>{const image=i%2===0?PHOTOS.spaProducts:PHOTOS.spaRest;return(<figure key={copy+"-photo-"+i} className="glass-card review-photo group relative h-44 w-[60vw] shrink-0 snap-center sm:w-64"><img src={image} alt={i%2===0?"Perlengkapan aromaterapi untuk spa":"Suasana relaksasi di ruang perawatan spa"} loading="lazy" className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105"/><div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-black/5"/><span className="absolute bottom-3 left-3 rounded-full border border-white/30 bg-black/25 px-3 py-1 text-[10px] font-medium text-white backdrop-blur-lg">Lunatic Massage</span></figure>)};
   const topRow=[["review",0],["photo",0],["review",1],["review",2],["photo",2]];
   const bottomRow=[["photo",1],["review",3],["review",4],["photo",3],["review",5]];
   const items=(row,copy)=>row.map(([type,index])=>type==="review"?Q(R[index],index,copy):P(index,copy));
@@ -287,7 +299,7 @@ function Contact(){
       </form>
     </div>
     <div data-r className="glass-card group mt-8 h-[220px] sm:h-[280px] md:mt-10 md:h-[340px]">
-      <img src={HERO_SLIDES[1].image} alt="Sesi pijat relaksasi oleh therapist" loading="lazy" className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-[1.02]"/>
+      <img src={PHOTOS.spaProducts} alt="Minyak dan perlengkapan perawatan spa" loading="lazy" className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-[1.02]"/>
       <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-white/10"/>
     </div>
   </div></section>);
@@ -295,7 +307,7 @@ function Contact(){
 
 function Footer(){
   return(<footer className="relative isolate overflow-hidden bg-[#090B08] text-white">
-    <div className="absolute inset-x-0 top-0 h-[72%] overflow-hidden" aria-hidden="true"><img src={HERO_SLIDES[1].image} alt="" loading="lazy" className="h-full w-full object-cover object-center"/><div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(5,8,6,.25)_0%,rgba(5,8,6,.5)_45%,#090B08_100%)]"/></div>
+    <div className="absolute inset-x-0 top-0 h-[72%] overflow-hidden" aria-hidden="true"><img src={PHOTOS.aromaOil} alt="" loading="lazy" className="h-full w-full object-cover object-center"/><div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(5,8,6,.25)_0%,rgba(5,8,6,.5)_45%,#090B08_100%)]"/></div>
     <div className="relative mx-auto max-w-7xl px-5 md:px-12">
       <div className="flex min-h-[260px] items-center gap-3 py-12 sm:min-h-[320px] sm:gap-5 md:min-h-[420px] md:gap-8 md:py-16">
         <span className="grid h-16 w-16 shrink-0 place-items-center rounded-full bg-[#A9825B] text-white shadow-xl shadow-black/20 sm:h-20 sm:w-20 md:h-36 md:w-36 lg:h-44 lg:w-44"><span className="md:hidden"><Leaf s={32}/></span><span className="hidden md:block lg:hidden"><Leaf s={72}/></span><span className="hidden lg:block"><Leaf s={88}/></span></span>
