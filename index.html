@@ -57,12 +57,12 @@ input,select,textarea{font:inherit}
 const {useState,useEffect,useRef}=React;
 const WA="https://wa.me/6285714131317?text="+encodeURIComponent("Halo Lunatic Massage, saya ingin reservasi");
 const SERVICES=[
-["Massage Traditional","Pijatan tradisional untuk melemaskan otot kaku setelah seharian bekerja."],
-["Massage Reflexiology","Tekanan pada titik refleksi kaki agar badan terasa ringan dan segar."],
-["Dry Massage","Pijat tanpa minyak, nyaman untuk Anda yang tidak suka kulit berminyak."],
-["Facial Massage","Pijat wajah untuk meredakan tegang dan memberi kesan segar."],
-["Massage Body Scrub","Pijat dengan lulur agar kulit terasa halus dan bersih."],
-["Shiatsu Massage","Teknik tekan ala Jepang untuk membantu tubuh kembali bugar."]];
+["Massage Traditional","Pijatan tradisional untuk melemaskan otot kaku setelah seharian bekerja.","https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=1400&q=85"],
+["Massage Reflexiology","Tekanan pada titik refleksi kaki agar badan terasa ringan dan segar.","https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=1400&q=85"],
+["Dry Massage","Pijat tanpa minyak, nyaman untuk Anda yang tidak suka kulit berminyak.","https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=1400&q=85"],
+["Facial Massage","Pijat wajah untuk meredakan tegang dan memberi kesan segar.","https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=1800&q=85"],
+["Massage Body Scrub","Pijat dengan lulur agar kulit terasa halus dan bersih.","https://images.unsplash.com/photo-1591343395082-e120087004b4?auto=format&fit=crop&w=1400&q=85"],
+["Shiatsu Massage","Teknik tekan ala Jepang untuk membantu tubuh kembali bugar.","https://images.pexels.com/photos/3997993/pexels-photo-3997993.jpeg?auto=compress&cs=tinysrgb&w=1200"]];
 const TONES=[
 "radial-gradient(circle at 75% 25%,rgba(245,217,91,.55),transparent 38%),linear-gradient(135deg,#3C8A27,#1B4A0E)",
 "radial-gradient(circle at 25% 75%,rgba(234,244,229,.35),transparent 42%),linear-gradient(160deg,#286B16,#12330A)",
@@ -168,20 +168,18 @@ function Services(){
       <div className="md:justify-self-end md:max-w-sm"><p className="text-[13px] leading-relaxed opacity-80">Entah Anda ingin mengatasi pegal, salah urat, atau sekadar memulihkan tenaga, layanan kami disesuaikan dengan kebutuhan tubuh Anda.</p><Pill href="#paket" v="line" className="mt-4">Lihat Paket</Pill></div>
     </div>
     <div ref={ref} onScroll={onScroll} className="no-sb mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto md:mt-10">
-      {SERVICES.map(([n,d],i)=>{const photo=i%3===1;const image=i===1?PHOTOS.oilMassage:PHOTOS.spaStillLife;return(
-      <article key={n} data-r className={"glass-card group relative h-[320px] w-[84%] shrink-0 snap-center p-5 transition duration-500 hover:-translate-y-1 sm:w-[48%] md:w-[calc(33.333%-11px)] "+(photo?"text-white":"bg-white/70")}>
-        {photo&&<><img src={image} alt="" aria-hidden="true" loading="lazy" className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105"/><div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-black/20"></div></>}
-        {!photo&&<Ph tone={3} className="!absolute -bottom-10 -right-10 h-44 w-44 rounded-full opacity-40"/>}
+      {SERVICES.map(([n,d,image])=>(
+      <article key={n} className="glass-card group relative h-[320px] w-[84%] shrink-0 snap-center p-5 text-white transition duration-500 hover:-translate-y-1 sm:w-[48%] md:w-[calc(33.333%-11px)]">
+        <img src={image} alt="" aria-hidden="true" loading="lazy" className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105"/><div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-black/20"></div>
         <div className="relative flex h-full flex-col">
-          <span className={"grid h-9 w-9 place-items-center rounded-full backdrop-blur-md "+(photo?"bg-white text-green":"border border-white/80 bg-white/75 text-green")}><Leaf s={16}/></span>
+          <span className="grid h-9 w-9 place-items-center rounded-full bg-white text-green backdrop-blur-md"><Leaf s={16}/></span>
           <div className="mt-auto">
             <h3 className="text-lg font-semibold">{n}</h3>
-            <p className={"mt-1 max-w-[14rem] text-[12px] leading-relaxed "+(photo?"text-white/85":"opacity-70")}>{d}</p>
-            <div className={"mt-4 flex items-center justify-between text-xs "+(photo?"text-white/90":"")}><span className="flex items-center gap-1.5"><Clock/>Setiap hari</span><b className="text-base">Tanya harga</b></div>
-            {photo?<a href={WA} className="mt-4 block rounded-full bg-white py-2.5 text-center text-sm font-semibold text-ink">Reservasi</a>
-            :<Pill className="mt-4 !py-1 !pl-4 text-xs" v="line">Reservasi</Pill>}
+            <p className="mt-1 max-w-[14rem] text-[12px] leading-relaxed text-white/85">{d}</p>
+            <div className="mt-4 flex items-center justify-between text-xs text-white/90"><span className="flex items-center gap-1.5"><Clock/>Setiap hari</span><b className="text-base">Tanya harga</b></div>
+            <a href={WA} className="mt-4 block rounded-full bg-white py-2.5 text-center text-sm font-semibold text-ink">Reservasi</a>
           </div></div>
-      </article>)})}
+      </article>))}
     </div>
     <div className="mt-6 flex justify-center gap-2" aria-hidden="true">{SERVICES.map((_,i)=><i key={i} className={"h-2 rounded-full transition-all "+(i===ai?"w-6 bg-green":"w-2 bg-green/30")}></i>)}</div>
   </div></section>);
@@ -249,7 +247,7 @@ function Plans(){
   return(<section id="paket" className="bg-[#EAF4E5] py-14 md:py-20"><div className="mx-auto max-w-7xl px-5 md:px-12">
     <div className="text-center" data-r><Tag>Paket Layanan</Tag><H2 className="mt-4" a="Perawatan yang Sesuai" b="Gaya Hidup Anda"/><p className="mx-auto mt-3 max-w-md text-[13px] opacity-75">Hubungi kami untuk harga dan promo terbaru setiap paket.</p></div>
     <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:mt-10 lg:grid-cols-3">{P.map(([n,d,f,hot])=>(
-      <article key={n} data-r className={"glass-card relative flex h-full flex-col p-6 transition duration-300 hover:-translate-y-0.5 sm:last:col-span-2 sm:last:mx-auto sm:last:w-full sm:last:max-w-[calc(50%-0.5rem)] lg:last:col-span-1 lg:last:max-w-none "+(hot?"bg-white/65":"bg-white/45")}>
+      <article key={n} className={"glass-card relative flex h-full flex-col p-6 transition duration-300 hover:-translate-y-0.5 sm:last:col-span-2 sm:last:mx-auto sm:last:w-full sm:last:max-w-[calc(50%-0.5rem)] lg:last:col-span-1 lg:last:max-w-none "+(hot?"bg-white/65":"bg-white/45")}>
         <div className="flex min-h-7 flex-wrap items-center justify-between gap-2"><h3 className="text-lg font-semibold">{n}</h3>{hot&&<span className="rounded-full border border-[#A58B68]/25 bg-white/55 px-2.5 py-1 text-[10px] font-medium text-[#79684F]">Pilihan utama</span>}</div>
         <p className="mt-2 text-[12px] leading-relaxed text-ink/70">{d}</p>
         <div className="mt-6 border-t border-green/10 pt-5"><p className="text-[10px] font-semibold uppercase tracking-[.12em] text-ink/50">Harga layanan</p><p className="mt-1 text-2xl font-semibold tracking-tight">Tanya harga</p></div>
@@ -260,8 +258,15 @@ function Plans(){
 }
 
 function Reviews(){
-  const R=[["Tomy B","Jakarta Pusat"],["Yusuf M","Cibubur"],["Endah W","Grogol"],["David E","Cengkareng"],["Dessy R","Menteng"],["Antonio","Jakarta Pusat"]];
-  const Q=([n,c],i,copy)=>(<figure key={copy+"-review-"+i} className="glass-card review-quote flex h-44 w-[78vw] shrink-0 snap-center flex-col justify-between p-5 sm:w-72"><div><span className="review-mark font-serif text-4xl leading-none">“</span><blockquote className="text-[13px] leading-relaxed">Trusted, good service. Friendly and professional.</blockquote></div>
+  const R=[
+    ["Tomy B","Jakarta Pusat","Tekanan pijatnya pas, badan terasa lebih ringan setelah sesi."],
+    ["Yusuf M","Cibubur","Therapist ramah dan tempatnya nyaman. Saya bisa rileks dari awal sampai selesai."],
+    ["Endah W","Grogol","Refleksi kaki terasa menyegarkan, pegal setelah kerja berkurang."],
+    ["David E","Cengkareng","Pelayanannya rapi dan profesional. Reservasi juga mudah."],
+    ["Dessy R","Menteng","Suka pijat wajahnya, sentuhannya lembut dan bikin rileks."],
+    ["Antonio","Jakarta Pusat","Sudah beberapa kali datang, kualitas layanannya konsisten."]
+  ];
+  const Q=([n,c,quote],i,copy)=>(<figure key={copy+"-review-"+i} className="glass-card review-quote flex h-44 w-[78vw] shrink-0 snap-center flex-col justify-between p-5 sm:w-72"><div><span className="review-mark font-serif text-4xl leading-none">“</span><blockquote className="text-[13px] leading-relaxed">{quote}</blockquote></div>
     <figcaption className="flex items-center gap-2.5"><span className="grid h-8 w-8 place-items-center rounded-full bg-sun text-xs font-bold text-ink">{n[0]}</span><span className="text-[12px]"><b className="block">{n}</b><span className="review-location">{c}</span></span></figcaption></figure>);
   const P=(i,copy)=>{const image=i%2===0?PHOTOS.spaProducts:PHOTOS.spaRest;return(<figure key={copy+"-photo-"+i} className="glass-card review-photo group relative h-44 w-[60vw] shrink-0 snap-center sm:w-64"><img src={image} alt={i%2===0?"Perlengkapan aromaterapi untuk spa":"Suasana relaksasi di ruang perawatan spa"} loading="lazy" className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105"/><div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-black/5"/><span className="absolute bottom-3 left-3 rounded-full border border-white/30 bg-black/25 px-3 py-1 text-[10px] font-medium text-white backdrop-blur-lg">Lunatic Massage</span></figure>)};
   const topRow=[["review",0],["photo",0],["review",1],["review",2],["photo",2]];
